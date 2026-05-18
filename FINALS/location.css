@@ -1,0 +1,1270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+.header{
+    height: 10vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    gap: 55%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(3px); 
+    -webkit-backdrop-filter: blur(3px); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); 
+    background-color: #1a243a;
+}
+.header img{
+    height: 150px;
+    margin-left: 25px;
+}
+.header ul{
+    list-style: none;
+    display: flex;
+    gap: 70px;    
+}
+.header a{
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    transition: 0.5s ease;
+}
+.header a:hover{
+    text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+.imgheader{
+    height: 20vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.imgheader img{
+    position: absolute;
+    top: -200px;  
+    left: 0px;  
+    color: white;
+    z-index: 0;
+}
+.imgheader h1{
+    position: relative;   
+    z-index: 2;
+    color: white;   
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    top: 70px;
+    left: 40px;
+    font-size: 50px;
+}
+.list{
+    height: 670vh;
+    width: 100%;
+    background-color: #1a243a;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -1px 4px rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.shell{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.shelllogo{
+    width: 70px;
+    height: 70px;
+    border-radius: 100px;
+    overflow: hidden;
+}
+.shelllogo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.9);
+}
+.shelltitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.shellloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="sloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.sloc1 summary,
+.sloc2 summary,
+.sloc3 summary,
+.sloc4 summary,
+.sloc5 summary,
+.sloc6 summary {
+    cursor: pointer;
+    list-style: none;
+}
+.scard1,
+.scard2,
+.scard3{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 40px;
+    margin-top: 2%;
+    border-radius: 20px;
+    position: relative;
+    background-color: #1a243a;
+}
+.scard1::after,
+.scard2::after,
+.scard3::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 10px;
+    height: 10px;
+    background: #00ff4c;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 10px #00ff4c;
+    animation: pulse 1.3s infinite;
+}
+@keyframes pulse {
+    0% {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-50%) scale(1.3);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+    }
+}
+.scards1{
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+#open{
+    text-align: center;
+    color: #00ff4c;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+#close{
+    text-align: center;
+    color: red;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+details[class^="sloc"] .sloccontent{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="sloc"][open] .sloccontent {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="sloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="sloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="sloc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+.petron{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.petronlogo{
+    width: 70px;
+    height: 70px;
+    border-radius: 100px;
+    overflow: hidden;
+}
+.petronlogo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.2);
+}
+.petrontitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.petloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="ploc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.ploc1 summary,
+.ploc2 summary,
+.ploc3 summary,
+.ploc4 summary,
+.ploc5 summary,
+.ploc6 summary {
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="ploc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="ploc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="ploc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="ploc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="ploc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+.caltex{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.caltex img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.caltextitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.calloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="cloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.cloc1 summary,
+.cloc2 summary,
+.cloc3 summary,
+.cloc4 summary,
+.cloc5 summary,
+.cloc6 summary {
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="cloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="cloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="cloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="cloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="cloc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+.phoenix{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.phoenix img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.phoenixtitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.pholoc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="ploc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.ploc1 summary,
+.ploc2 summary,
+.ploc3 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="ploc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="ploc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="ploc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="ploc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="ploc"]:hover{
+    transition: 0.5s ease;
+}
+
+.clean{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.clean img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.cleantitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.cleloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="clloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.clloc1 summary,
+.clloc2 summary,
+.clloc3 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="clloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="clloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="clloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="clloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="clloc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+.sea{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.sea img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.seatitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.sealoc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="sealoc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.sealoc1 summary,
+.sealoc2 summary,
+.sealoc3 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="sealoc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="sealoc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="sealoc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="sealoc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="sealoc"]:hover{
+    transition: 0.5s ease;
+}
+
+.ptt{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.ptt img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.ptttitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.pttloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="pttloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.pttloc1 summary,
+.pttloc2 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="pttloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="pttloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="pttloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="pttloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="pttloc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+.v{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.v img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.vtitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.vloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="vloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.vloc1 summary,
+.vloc2 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="vloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="vloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="vloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="vloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="vloc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+
+.uni{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.uni img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.unititle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.uniloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="uniloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.uniloc1 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="uniloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="uniloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="uniloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="uniloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="uniloc"]:hover{
+    transition: 0.5s ease;
+}
+
+.jetti{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.jetti img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.jettititle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.jettiloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="jettiloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.jettiloc1 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="jettiloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="jettiloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="jettiloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="jettiloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="jettiloc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+
+.rephil{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.rephil img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.rephiltitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.reploc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="reploc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.reploc1 summary,
+.reploc2 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="reploc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="reploc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="reploc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="reploc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="reploc"]:hover{
+    transition: 0.5s ease;
+}
+
+
+.uno{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 30px;
+    padding-bottom: 50px;
+    width: 80%;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+}
+.uno img{
+    height: auto;
+    width: 70px;
+    border-radius: 100px;
+}
+.unotitle{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+.unoloc{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+details[class^="unoloc"]{
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+}
+.unoloc1 summary{
+    cursor: pointer;
+    list-style: none;
+}
+details[class^="unoloc"] .sloc1content{
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition: max-height 0.4s ease, 
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                padding 0.3s ease;
+
+    padding-top: 0;
+}
+details[class^="unoloc"][open] .sloc1content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding-top: 10px;
+}
+details[class^="unoloc"] summary {
+    transition: all 0.3s ease;
+}
+details[class^="unoloc"]:hover{
+    box-shadow: 0 0 5px white;
+}
+details[class^="unoloc"]:hover{
+    transition: 0.5s ease;
+}
+.footer{
+    height: 20vh;
+    width: 100%;
+    background-color: #1a243a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    gap: 10%;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    margin-top: 5%;
+    padding-bottom: 20px;
+}
+.signup{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+}
+.input{
+    margin-top: 20px;
+}
+input[type="text"]{
+    width: 200px;
+    height: 35px;
+    padding: 10px;
+    border-radius: 10px 0px 0px 10px;
+    border: white;
+    margin-right: 0px;
+}
+button{
+    height: 35px;
+    border-radius: 0px 10px 10px 0px;
+    padding: 10px;
+    border: 1px white solid;
+    margin-left: 0px;
+    color: white;
+    background-color: transparent;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+button:hover{
+    background-color: white;
+    color: #1a243a;
+}
+.textdeets{
+    margin-top: 30px;
+}
+.textdeets p{
+    font-size: 14px;
+    margin-top: 10px;
+}
+.links{
+    margin-top: 30px;
+}
+.links ul{
+    list-style: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.links a{
+    color: white;
+    text-decoration: none;
+}
+.popup{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 9999;
+}
+.popup.active{
+    opacity: 1;
+    visibility: visible;
+}
+.popupcontent{
+    width: 80%;
+    max-width: 400px;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    text-align: center;
+    transform: scale(0.8);
+    transition: 0.3s ease;
+}
+.popup.active .popupcontent{
+    transform: scale(1);
+}
+.popupcontent h1{
+    margin-bottom: 10px;
+    font-family: system-ui;
+}
+.popupcontent p{
+    margin-bottom: 25px;
+    font-family: system-ui;
+}
+#donebtn{
+    padding: 12px 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#donebtn:hover{
+    background: white;
+    color: black;
+}
+.menu-toggle{
+    display: none;
+}
+
+@media (max-width: 768px){
+    .main{
+        width: 100%;
+    }
+    .header img{
+        width: 120px;
+        height: auto;
+    }
+    .menu-toggle{
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        cursor: pointer;
+    }
+    .menu-toggle span{
+        width: 28px;
+        height: 3px;
+        background: white;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+    .header{
+        width: 100%;
+        padding-right: 30px;
+        width: 100%;
+        position: relative;
+        z-index: 9999;
+    }
+    .header ul{
+        position: absolute;
+        top: 100%;
+        right: 0;
+
+        width: 105%;
+        background: #1a243a;
+        backdrop-filter: blur(3px); 
+        -webkit-backdrop-filter: blur(3px); 
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); 
+
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+
+
+        overflow: hidden;
+
+        max-height: 0;
+        opacity: 0;
+
+        transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease;
+        margin: 0;
+        padding-bottom: 10%;
+        padding-top: 10%;
+        list-style: none;
+    }
+    .header ul li {
+        margin: 0;
+        line-height: 0;
+    }
+    .header ul.active{
+        max-height: 250px;
+        opacity: 1;
+        position: absolute;
+        z-index: 999;
+    }
+
+    .imgheader{
+        height: 20vh;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        z-index: 0;
+    }
+    .imgheader img{
+        position: relative;
+        top: -200px;  
+        left: 0px;  
+        color: white;
+        z-index: 0;
+    }
+    .imgheader h1{
+        position: relative;   
+        z-index: 2;
+        color: white;   
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        top: 120px;
+        left: 20px;
+        font-size: 40px;
+    }
+    .list{
+        height: 630vh;
+        width: 100%;
+        background-color: #1a243a;
+        border-top: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 -1px 4px rgba(255, 255, 255, 0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6%;
+        padding-top: 5%;
+    }
+    .scards1{
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        gap: 10%;
+        margin: 5%;
+    }
+    .footer{
+        height: 60vh;
+        width: 100%;
+        padding: 5%;
+        background-color: #1a243a;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        gap: 5%;
+    }
+    .signup{
+        display: flex;
+        flex-direction: column;
+        margin-right: 15%;
+    }
+    .mobile-remove{
+        display: none;
+    }
+    .links ul{
+        list-style: none;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .links{
+        margin-right: 70%;
+        margin-bottom: 5%;
+    }
+}

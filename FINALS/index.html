@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DasGas Price Checker</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/x-icon" href="logo.png">
+</head>
+<body>
+    <div class="main">
+        <div class="firstpage" id="home">
+            <div class="header">
+                <a href="index.html"><img src="logo.png" alt="logo"></a>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul id="navMenu">
+                    <a href="#home"><li>Home</li></a>
+                    <a href="#location"><li>Location</li></a>
+                    <a href="contact.html"><li>Contact</li></a>
+                </ul>
+            </div>
+            <img class="pop-image" src="logo.png" alt="middle">
+            <h3 class="tag">Fuel Smarter, Drive Further.</h3>
+        </div>
+        <div class="secondpage" id="location">
+            <h1>Explore Gas Station in Dasmariñas City</h1>
+            <p>Explore gas stations in Dasmariñas City and stay informed with updated fuel prices and locations. With around 39 gas stations available across the city,<br> this platform helps drivers make smarter decisions, save on fuel costs, and easily find the nearest and most affordable options anytime.</p>
+            <div class="cards">
+                <div class="fcard">
+                    <h2>39</h2>
+                    <h4>Gas Stations</h4>
+                </div>
+                <div class="scard">
+                    <h2>30</h2>
+                    <h4>Volunteers</h4>
+                </div>
+            </div>
+            <a href="location.html" target="_blank"><button>Explore Locations</button></a>
+        </div>
+        <div class="footer" id="contact">
+            <div class="signup">
+                <h3>Stay Connected</h3>
+                <p>Stay updated and get dicounts on your email!</p>
+                <div class="input">
+                    <input type="text" placeholder="Email Address" id="emailInt">
+                    <button id="submitEm">Sign Up</button><br>
+                    <h5 id="error"></h5>
+                </div>
+            </div>
+            <div class="textdeets">
+                <h3>About DasGas Price Checker</h3>
+                <p>DasGas Price Checker is a community-driven initiative led<br class="mobile-remove"> by a dedicated team funded by the government of Dasmariñas.<br class="mobile-remove"> Our mission is to monitor fuel prices and help every Dasmarineño<br class="mobile-remove"> easily find affordable gasoline across the city.<br class="mobile-remove"> By providing accurate, up-to-date, and accessible information, <br class="mobile-remove">we aim to empower smarter decisions, reduce fuel costs, and make everyday<br class="mobile-remove"> travel more convenient.<br class="mobile-remove"> <em>Mula sa Dasmarineño, para sa Dasmarineño.</em></p>
+            </div>
+            <div class="links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <a href="#home"><li>Home</li></a>
+                    <a href="location.html"><li>Location</li></a>
+                    <a href="#"><li>Facebook</li></a>
+                </ul>
+            </div>
+        </div>
+        <div class="popup" id="popup">
+            <div class="popupcontent">
+                <h1>Thank you for Signing Up!</h1>
+                <p>You will receive newsletter and discounts from us.</p>
+            <button id="donebtn">Done</button>
+        </div>
+    </div>
+</body>
+<script>
+    const popup = document.getElementById("popup");
+    const closeBt = document.getElementById("donebtn");
+    const subBt = document.getElementById("submitEm");
+    const output = document.getElementById("error");
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    subBt.onclick = () =>{
+        const emailInt= document.getElementById("emailInt").value;
+        if(emailInt == ""){
+            output.innerHTML = "Please put your email!";
+        }else{
+            popup.classList.add("active");
+        }
+    }
+    closeBt.onclick = () =>{
+        popup.classList.remove("active");
+        output.innerHTML = "";
+        document.getElementById("emailInt").value = "";
+    }
+    menuToggle.onclick = () => {
+        navMenu.classList.toggle("active");
+    }
+</script>
+</html>

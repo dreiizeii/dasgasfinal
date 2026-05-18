@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <title>Contact</title>
+</head>
+<body>
+    <div class="main">
+        <div class="header">
+            <a href="index.html"><img src="logo.png" alt="logo"></a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navMenu">
+                <a href="#home"><li>Home</li></a>
+                <a href="#location"><li>Location</li></a>
+                <a href="contact.html"><li>Contact</li></a>
+            </ul>
+        </div>
+        <div class="imgheader" id="locationup">
+            <h1>Contact</h1>
+            <img src="petron.png" alt="header">
+        </div>
+        <div class="contentsmain">
+            <div class="contents">
+                <h1>Want to work<br class="break"> with us?</h1>
+                <div class="inputs">
+                    <div class="inputsrow1">
+                        <div class="inputboxtext">
+                            <input type="text" id="name" placeholder=" " required>
+                            <label for="name" id="namelabel">Name<span>*</span></label>
+                        </div>
+                        <div class="inputboxemail">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email" id="emaillabel">Email<span>*</span></label>
+                        </div>
+                    </div>
+                    <div class="inputsrow2">
+                        <div class="inputboxnumber">
+                            <input type="text" id="number" placeholder=" " required>
+                            <label for="number" id="numberlabel">Number<span>*</span></label>
+                        </div>
+                        <div class="inputboxcomp">
+                            <input type="text" id="comp" placeholder=" " required>
+                            <label for="comp" id="complabel">Company<span>*</span></label>
+                        </div>
+                    </div>
+                    <button value="Submit" id="submit">Submit</button>
+                    <h4 id="error"></h4>
+                </div>
+            </div>
+        </div>
+        <div class="footer" id="contact">
+            <div class="signup">
+                <h3>Stay Connected</h3>
+                <p>Stay updated and get dicounts on your email!</p>
+                <div class="input">
+                    <input type="text" placeholder="Email Address" id="subMail">
+                    <button id="submitEm">Sign Up</button>
+                    <h5 id="errorMail"></h5>
+                </div>
+            </div>
+            <div class="textdeets">
+                <h3>About DasGas Price Checker</h3>
+                <p>DasGas Price Checker is a community-driven initiative led<br> by a dedicated team funded by the government of Dasmariñas.<br> Our mission is to monitor fuel prices and help every Dasmarineño<br> easily find affordable gasoline across the city.<br> By providing accurate, up-to-date, and accessible information, <br>we aim to empower smarter decisions, reduce fuel costs, and make everyday<br> travel more convenient.<br> <em>Mula sa Dasmarineño, para sa Dasmarineño.</em></p>
+            </div>
+            <div class="links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <a href="index.html"><li>Home</li></a>
+                    <a href="#locationup"><li>Location</li></a>
+                    <a href="#"><li>Facebook</li></a>
+                </ul>
+            </div>
+            </div>
+        </div>
+        <div class="popup" id="popup">
+            <div class="popupcontent">
+                <h1 id="output">Thank You!</h1>
+                <p>Your form has been submitted successfully.</p>
+                <button id="donebtn">Done</button>
+            </div>
+        </div>
+        <div class="subpopup" id="subpopup">
+            <div class="subpopupcontent">
+                <h1>Thank you for Signing Up!</h1>
+                <p>You will receive newsletter and discounts from us.</p>
+                <button id="subdonebtn">Done</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    const popup = document.getElementById("popup");
+    const submit = document.getElementById("submit");
+    const donebtn = document.getElementById("donebtn");
+    let emailInput = document.getElementById("email");
+    let numberInput = document.getElementById("number");
+    let compInput = document.getElementById("comp");
+    const output = document.getElementById("output");
+    const error = document.getElementById("error");
+
+    const popup2 = document.getElementById("subpopup");
+    const donebtn2 = document.getElementById("subdonebtn");
+    const error2 = document.getElementById("errorMail") 
+    const mailBut = document.getElementById("submitEm");
+    
+    submit.onclick = () =>{
+        let nameInput = document.getElementById("name").value;
+        let firstName = nameInput.split(" ")[0];
+        firstName = firstName.charAt(0).toUpperCase() +firstName.slice(1).toLowerCase();
+        output.innerHTML = "Thank you " + firstName + "!";
+        
+        emailInput = document.getElementById("email").value;
+        numberInput = document.getElementById("number").value;
+        compInput = document.getElementById("comp").value;
+
+        if(nameInput == "" || emailInput == "" || numberInput == "" || compInput == ""){
+            error.innerHTML = "Empty/Incomplete Input!"
+        }
+        if(!/^[A-Za-z]+$/.test(nameInput)){
+            error.innerHTML = "Invalid Name Input!"
+            document.getElementById("name").style.color = "red";
+        }
+        else{
+            popup.classList.add("active");
+            error.innerHTML = "";
+        }
+    }
+    donebtn.onclick = () =>{
+        popup.classList.remove("active");
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("number").value = "";
+        document.getElementById("comp").value = "";
+    }
+
+    mailBut.onclick = () =>{
+        const subInt = document.getElementById("subMail").value;
+        if(subInt == ""){
+            error2.innerHTML = "Please put your email!";
+        }else{
+            popup2.classList.add("active");
+        }
+    }
+    donebtn2.onclick = () =>{
+        popup2.classList.remove("active");
+        error2.innerHTML = "";
+        document.getElementById("subMail").value = "";
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    menuToggle.onclick = () => {
+        navMenu.classList.toggle("active");
+    }
+</script>
+</html>

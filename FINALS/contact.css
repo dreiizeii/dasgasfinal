@@ -1,0 +1,513 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+.main{
+    height: 100vh;
+    width: 100%;
+    background-color: #1a243a;
+}
+.header{
+    height: 10vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    gap: 55%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(3px); 
+    -webkit-backdrop-filter: blur(3px); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); 
+    background-color: #1a243a;
+}
+.header img{
+    height: 150px;
+    margin-left: 25px;
+}
+.header ul{
+    list-style: none;
+    display: flex;
+    gap: 70px;    
+}
+.header a{
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    transition: 0.5s ease;
+}
+.header a:hover{
+    text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+.imgheader{
+    height: 20vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.imgheader img{
+    position: absolute;
+    top: -200px;  
+    left: 0px;  
+    color: white;
+    z-index: 0;
+}
+.imgheader h1{
+    position: relative;   
+    z-index: 2;
+    color: white;   
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    top: 70px;
+    left: 40px;
+    font-size: 50px;
+}
+.main{
+    height: 70vh;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -1px 4px rgba(255, 255, 255, 0.15);
+}
+.contentsmain{
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1a243a;
+    color: white;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -1px 4px rgba(255, 255, 255, 0.15);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.contentsmain h1{
+    margin-bottom: 3%;
+}
+.contents{
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    height: 70%;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.inputs{
+    height: 30vh;
+    width: 150%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.inputsrow1{
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    display: flex;
+    gap: 3%;
+}
+.inputsrow2{
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    display: flex;
+    gap: 3%;
+    margin-top: 2%;
+}
+.inputboxtext{
+    position: relative;
+    width: 200%;
+    max-width: 250px;
+    display: flex;
+}
+.inputboxtext,
+.inputboxemail,
+.inputboxnumber,
+.inputboxcomp{
+    position: relative;
+    width: 100%;
+    max-width: 250px;
+    display: flex;
+}
+
+#name,
+#email,
+#number,
+#comp{
+    width: 100%;
+    padding: 20px 15px 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: transparent;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+#namelabel,
+#emaillabel,
+#numberlabel,
+#complabel{
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    pointer-events: none;
+    transition: 0.3s ease;
+    padding: 0 5px;
+    background-color: #1a243a;
+}
+
+#name:focus + label,
+#name:not(:placeholder-shown) + label,
+
+#email:focus + label,
+#email:not(:placeholder-shown) + label,
+
+#number:focus + label,
+#number:not(:placeholder-shown) + label,
+
+#comp:focus + label,
+#comp:not(:placeholder-shown) + label{
+    top: 0;
+    font-size: 12px;
+    color: white;
+}
+#submit{
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    color: white;
+    padding: 10px;
+    font-size: 90%;
+    transition: 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95px;
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+#submit:hover{
+    background-color: white;
+    transform: scale(1);
+    box-shadow: 0 0 10px white;
+    cursor: pointer;
+    color: black;
+}
+.popup{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 9999;
+}
+.popup.active{
+    opacity: 1;
+    visibility: visible;
+}
+.popupcontent{
+    width: 80%;
+    max-width: 400px;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    transform: scale(0.8);
+    transition: 0.3s ease;
+    text-align: center;
+}
+.popup.active .popupcontent{
+    transform: scale(1);
+}
+.popupcontent h1{
+    margin-bottom: 10px;
+    font-family: system-ui;
+}
+.popupcontent p{
+    margin-bottom: 25px;
+    font-family: system-ui;
+}
+#donebtn{
+    padding: 12px 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+}
+#donebtn:hover{
+    background: white;
+    color: black;
+}
+.footer{
+    height: 30vh;
+    width: 100%;
+    background-color: #1a243a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    gap: 10%;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    padding-bottom: 10px;
+}
+.signup{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+}
+#subMail{
+    width: 200px;
+    height: 35px;
+    padding: 10px;
+    border-radius: 10px 0px 0px 10px;
+    border: white;
+    margin-right: 0px;
+    margin-top: 20px;
+}
+#submitEm{
+    height: 35px;
+    border-radius: 0px 10px 10px 0px;
+    padding: 10px;
+    border: 1px white solid;
+    margin-left: 0px;
+    color: white;
+    background-color: transparent;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+#submitEm:hover{
+    background-color: white;
+    color: #1a243a;
+}
+.textdeets{
+    margin-top: 30px;
+}
+.textdeets p{
+    font-size: 14px;
+    margin-top: 10px;
+}
+.links{
+    margin-top: 30px;
+}
+.links ul{
+    list-style: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.links a{
+    color: white;
+    text-decoration: none;
+}
+
+.subpopup{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 9999;
+}
+.subpopup.active{
+    opacity: 1;
+    visibility: visible;
+}
+.subpopupcontent{
+    width: 80%;
+    max-width: 400px;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    text-align: center;
+    transform: scale(0.8);
+    transition: 0.3s ease;
+}
+.subpopup.active .subpopupcontent{
+    transform: scale(1);
+}
+.subpopupcontent h1{
+    margin-bottom: 10px;
+    font-family: system-ui;
+}
+.subpopupcontent p{
+    margin-bottom: 25px;
+    font-family: system-ui;
+}
+#subdonebtn{
+    padding: 12px 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#subdonebtn:hover{
+    background: white;
+    color: black;
+}
+span{
+    color: red;
+}
+.break{
+    display: none;
+}
+@media (max-width: 768px){
+    .main{
+        width: 100%;
+    }
+    .break{
+        display: flex;
+    }
+    .header img{
+        width: 120px;
+        height: auto;
+    }
+    .menu-toggle{
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        cursor: pointer;
+    }
+    .menu-toggle span{
+        width: 28px;
+        height: 3px;
+        background: white;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+    .header{
+        width: 100%;
+        padding-right: 30px;
+        width: 100%;
+        position: relative;
+        z-index: 9999;
+    }
+    .header ul{
+        position: absolute;
+        top: 100%;
+        right: 0;
+
+        width: 105%;
+        background: #1a243a;
+        backdrop-filter: blur(3px); 
+        -webkit-backdrop-filter: blur(3px); 
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); 
+
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+
+
+        overflow: hidden;
+
+        max-height: 0;
+        opacity: 0;
+
+        transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease;
+        margin: 0;
+        padding-bottom: 10%;
+        padding-top: 10%;
+        list-style: none;
+    }
+    .header ul li {
+        margin: 0;
+        line-height: 0;
+    }
+    .header ul.active{
+        max-height: 250px;
+        opacity: 1;
+        position: absolute;
+        z-index: 999;
+    }
+    .contents{
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        height: 70%;
+        width: 75%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .inputs{
+        height: 30vh;
+        width: 150%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5%;
+        margin-top: 20%;
+    }
+    .inputsrow1,
+    .inputsrow2{
+        display: flex;
+        flex-direction: column;
+        gap: 10%;
+    }
+    .contents h1{
+        text-align: center;
+    }
+    #error{
+        margin-bottom: 5%;
+    }
+    .popup{
+        width: 107%;
+    }
+    .footer{
+        height: 70vh;
+        width: 100%;
+        padding: 5%;
+        background-color: #1a243a;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        gap: 5%;
+    }
+    .signup{
+        display: flex;
+        flex-direction: column;
+        margin-right: 15%;
+    }
+    .links ul{
+        list-style: none;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .links{
+        margin-right: 70%;
+        margin-bottom: 5%;
+    }
+}
